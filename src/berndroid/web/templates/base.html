@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}BernDroid{% endblock %} — BernDroid</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+{% if priv.ultra %}
+<div class="banner ultra">GOD + ULTRA actif sur {{ priv.ultra.serial }} jusqu'au {{ priv.ultra.until }} — motif : {{ priv.ultra.reason }}</div>
+{% elif priv.god %}
+<div class="banner god">GOD actif sur {{ priv.god.serial }} jusqu'au {{ priv.god.until }}</div>
+{% endif %}
+<header class="noprint">
+  <a class="brand" href="/">BernDroid</a>
+  {% if user %}
+  <nav>
+    <a href="/">Appareils</a>
+    {% if serial %}<a href="/device/{{ serial }}">Fiche</a><a href="/device/{{ serial }}/apps">Applications</a><a href="/device/{{ serial }}/debloat">Bloatware</a><a href="/device/{{ serial }}/files">Fichiers</a><a href="/device/{{ serial }}/screen">Écran</a><a href="/device/{{ serial }}/console">Console</a>{% endif %}
+    <a href="/bernscan">BernScan</a>
+    <a href="/priv">GOD / ULTRA</a>
+  </nav>
+  <form method="post" action="/logout" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button>Déconnexion ({{ user }})</button></form>
+  {% endif %}
+</header>
+<main>
+{% block body %}{% endblock %}
+</main>
+<footer class="noprint">Interface locale (127.0.0.1). Chaque action passe par le moteur BernDroid et est notée au journal d'audit.</footer>
+</body>
+</html>

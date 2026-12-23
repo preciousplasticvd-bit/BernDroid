@@ -1,0 +1,18 @@
+# Sortie réelle : apksigner 0.9 verify --print-certs --verbose sur com.vsmartcard.acardemulator_8.apk (F-Droid).
+Verifies
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=FDroid, OU=FDroid, O=fdroid.org, L=ORG, ST=ORG, C=UK
+Signer #1 certificate SHA-256 digest: d062aaae9baef9d427637e3147055793da1338e72226bb050215894b77072eda
+Signer #1 certificate SHA-1 digest: 4b61fbe591ee4bef8f475c1e021429ebd0309636
+Signer #1 certificate MD5 digest: b2523c68026604996f3d08825edc90e1
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 81c476fe30e6f9e31f6d15ad8b193cb4bc3bf4615491586c1c91182b43d64ff9
+Signer #1 public key SHA-1 digest: 5936561ff4750da7673cb5ddd8f4fed1d0604c4a
+Signer #1 public key MD5 digest: e0fc5687d37b867ed5e2a0ddbed3c6ea

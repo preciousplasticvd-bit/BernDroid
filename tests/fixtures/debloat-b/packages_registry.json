@@ -1,0 +1,38 @@
+{
+ "brands": {
+  "motorola": {
+   "name": "Motorola",
+   "categories": {
+    "apps": {
+     "packages": [
+      {
+       "name": "com.motorola.demo",
+       "description": "Démo (B)",
+       "risk": "caution"
+      },
+      {
+       "name": "com.google.android.videos",
+       "description": "Films (B)",
+       "risk": "safe"
+      },
+      {
+       "name": "com.motorola.launcherconfig",
+       "description": "Config lanceur (B seul)",
+       "risk": "safe"
+      },
+      {
+       "name": "bad;name",
+       "description": "x",
+       "risk": "safe"
+      },
+      {
+       "name": "com.x.y",
+       "description": "x",
+       "risk": "weird"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,6 @@
+# synthétique, forme de dumpsys deviceidle (Android 12)
+  mLightEnabled=true  mDeepEnabled=true
+  mForceIdle=false
+  mCharging=true
+  mScreenOn=false
+  mState=ACTIVE mLightState=ACTIVE

@@ -1,0 +1,1 @@
+ZY00TEST01             fastboot usb:1-4

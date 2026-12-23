@@ -1,0 +1,15 @@
+# Sortie réelle (second moto g84) : shell du -H -k -d 1 -- /sdcard.
+256	/sdcard/Android
+18	/sdcard/Music
+4	/sdcard/Podcasts
+4	/sdcard/Ringtones
+4	/sdcard/Alarms
+4	/sdcard/Notifications
+11	/sdcard/Pictures
+11	/sdcard/Movies
+11	/sdcard/Download
+4	/sdcard/DCIM
+4	/sdcard/Documents
+4	/sdcard/Audiobooks
+4	/sdcard/Recordings
+342	/sdcard

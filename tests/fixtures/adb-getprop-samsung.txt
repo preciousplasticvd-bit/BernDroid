@@ -1,0 +1,17 @@
+# SYNTHÉTIQUE (pas une sortie réelle) : à remplacer par la sortie de la tablette Samsung.
+[ro.boot.serialno]: [R52TEST0001]
+[ro.bootloader]: [T380XXU5CVG1]
+[ro.build.fingerprint]: [samsung/gta2swifixx/gta2swifi:9/PPR1.180610.011/T380XXU5CVG1:user/release-keys]
+[ro.build.id]: [PPR1.180610.011]
+[ro.build.version.release]: [9]
+[ro.build.version.sdk]: [28]
+[ro.build.version.security_patch]: [2022-07-01]
+[ro.product.brand]: [samsung]
+[ro.product.device]: [gta2swifi]
+[ro.product.manufacturer]: [samsung]
+[ro.product.model]: [SM-T380]
+[ro.serialno]: [R52TEST0001]
+[persist.radio.imei]: [350000000000003]
+[ro.product.machine]: [arm]
+[gsm.version.baseband]: [ligne1
+ligne2]

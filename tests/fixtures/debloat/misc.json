@@ -1,0 +1,20 @@
+[
+ {
+  "id": "bad name;rm",
+  "label": "x",
+  "description": "invalide",
+  "removal": "delete"
+ },
+ {
+  "id": "com.ok.misc",
+  "label": "x",
+  "description": "x",
+  "removal": "bizarre"
+ },
+ {
+  "id": "com.qualcomm.location",
+  "label": "Loc",
+  "description": "Localisation Qualcomm.",
+  "removal": "caution"
+ }
+]

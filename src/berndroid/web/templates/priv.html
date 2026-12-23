@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}GOD / ULTRA{% endblock %}
+{% block body %}
+<h1>Modes privilégiés</h1>
+<p class="muted">Ils changent le « comment », jamais le « qui » : GOD est lié à un appareil enrôlé lab ou owned ; ULTRA élève ce même appareil, pour une durée plus courte. Mots de passe distincts du mot de passe web.</p>
+{% if locked %}
+<form method="post" action="/priv" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="what" value="unlock">
+  <p class="error">Verrouillage d'urgence actif.</p>
+  <label>Mot de passe GOD <input type="password" name="password" required></label>
+  <button>Lever le verrouillage</button>
+</form>
+{% endif %}
+{% if state.god %}
+<p>GOD actif sur <code>{{ state.god.serial }}</code> jusqu'au {{ state.god.until }}.</p>
+{% if not state.ultra %}
+<form method="post" action="/priv" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="what" value="ultra">
+  <h2>Activer ULTRA</h2>
+  <label>Mot de passe ULTRA <input type="password" name="password" required></label>
+  <label>Motif (écrit au journal, 10 caractères au moins) <input name="reason" size="50" minlength="10" required></label>
+  <label>Durée (heures, au plus 8) <input name="hours" value="1" size="4"></label>
+  <button class="danger">Activer ULTRA</button>
+</form>
+{% endif %}
+<form method="post" action="/priv" class="card inline-form"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="what" value="off"><button>Terminer la session privilégiée</button></form>
+{% else %}
+<form method="post" action="/priv" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="what" value="god">
+  <h2>Activer GOD</h2>
+  {% if not eligible %}<p class="muted">Aucun appareil lab ou owned branché.</p>{% endif %}
+  <label>Appareil <select name="serial">{% for d in eligible %}<option value="{{ d.serial }}">{{ d.serial }} — {{ d.label() }}</option>{% endfor %}</select></label>
+  <label>Mot de passe GOD <input type="password" name="password" required></label>
+  <label>Durée (jours, 1 à 7) <input name="days" value="1" size="3"></label>
+  <button class="danger">Activer GOD</button>
+</form>
+{% endif %}
+<form method="post" action="/priv" class="card inline-form"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="what" value="lock"><button class="danger">Verrouillage d'urgence</button> <span class="muted">coupe GOD et ULTRA tout de suite</span></form>
+{% endblock %}

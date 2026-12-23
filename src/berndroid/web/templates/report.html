@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Rapport {{ name }}{% endblock %}
+{% block body %}
+<div class="noprint actions"><button id="print" class="primary">Imprimer / enregistrer en PDF</button>
+<span class="muted">Dans la fenêtre d'impression, choisis « Enregistrer au format PDF ».</span></div>
+<article class="report">
+<h1>Rapport BernDroid — {{ rep.device.manufacturer }} {{ rep.device.model }}</h1>
+<p>Série {{ rep.device.serial }} · {{ rep.kind }} · niveau {{ rep.level }} · généré le {{ rep.generated_at }}</p>
+<pre>{{ text }}</pre>
+</article>
+{% endblock %}

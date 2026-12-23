@@ -1,0 +1,15 @@
+# Sortie réelle (second moto g84) : shell ls -laH -- /sdcard.
+total 39
+drwxrws--- 2 u0_a313  media_rw 3452 2023-09-28 02:10 Alarms
+drwxrws--x 5 media_rw media_rw 3452 2023-09-28 02:10 Android
+drwxrws--- 2 u0_a313  media_rw 3452 2023-09-28 02:10 Audiobooks
+drwxrws--- 2 u0_a313  media_rw 3452 2023-09-28 02:10 DCIM
+drwxrws--- 2 u0_a313  media_rw 3452 2023-09-28 02:10 Documents
+drwxrws--- 4 u0_a313  media_rw 3452 2025-01-17 06:17 Download
+drwxrws--- 3 u0_a313  media_rw 3452 2023-09-28 02:10 Movies
+drwxrws--- 4 u0_a313  media_rw 3452 2023-09-28 02:12 Music
+drwxrws--- 2 u0_a313  media_rw 3452 2023-09-28 02:10 Notifications
+drwxrws--- 3 u0_a313  media_rw 3452 2023-09-28 02:10 Pictures
+drwxrws--- 2 u0_a313  media_rw 3452 2023-09-28 02:10 Podcasts
+drwxrws--- 2 u0_a313  media_rw 3452 2023-09-28 02:10 Recordings
+drwxrws--- 2 u0_a313  media_rw 3452 2023-09-28 02:10 Ringtones

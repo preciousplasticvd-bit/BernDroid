@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Enrôler {{ mask(serial) }}{% endblock %}
+{% block body %}
+<h1>Enrôler un appareil</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<table class="kv">
+<tr><th>Série</th><td><code>{{ serial }}</code></td></tr>
+<tr><th>Appareil</th><td>{{ dev.label() }}</td></tr>
+<tr><th>Identité gardée</th><td>{% for k, v in dev.identity().items() if v %}{{ k }} = {{ v }}{% if not loop.last %} · {% endif %}{% endfor %}<br>
+  <span class="muted">Si un autre appareil se présente plus tard avec cette série, le moteur le refusera.</span></td></tr>
+</table>
+<form method="post" action="/enroll/{{ serial }}" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="fp" value="{{ fp }}">
+  <fieldset><legend>Type</legend>
+  {% for k, txt in help.items() %}
+  <label><input type="radio" name="kind" value="{{ k }}" {% if form.kind == k %}checked{% endif %} required> <span class="kind {{ k }}">{{ k }}</span> {{ txt }}</label><br>
+  {% endfor %}</fieldset>
+  <label>Propriétaire <input name="owner" value="{{ form.owner or user }}" required></label>
+  <label>Note <span class="muted">(client : référence de l'autorisation écrite, obligatoire)</span>
+    <input name="note" size="50" value="{{ form.note }}"></label>
+  <label>Fin (AAAA-MM-JJ ; client : obligatoire, {{ max_days }} jours au plus) <input name="until" type="date" value="{{ form.until }}"></label>
+  <label>Confirmation : tape les 4 derniers caractères de la série <input name="confirm" size="6" required autocomplete="off"></label>
+  <button class="primary">Enrôler</button>
+  <p class="muted">Aucune commande n'est envoyée au téléphone : l'enrôlement s'écrit seulement dans le registre local, et au journal.</p>
+</form>
+{% endblock %}

@@ -1,0 +1,90 @@
+# Sortie réelle (Motorola edge 30 fusion, 2026-12-10), identifiants remplacés par des valeurs factices.
+(bootloader) kernel: uefi
+(bootloader) version-bootloader: MBM-3.0-tundra_g-c94d5376d99-220630
+(bootloader) product: tundra
+(bootloader) board: tundra
+(bootloader) secure: yes
+(bootloader) hwrev: PVT
+(bootloader) radio: ROW
+(bootloader) storage-type: UFS
+(bootloader) emmc: N/A
+(bootloader) ufs: 128GB MICRON   MT128GAXAT2U31   FV=0102 WB=2048
+(bootloader) ram: 8GB SAMSUNG LP5 DIE=16Gb CH=4
+(bootloader) cpu: SM_LAHAINA 2.1
+(bootloader) serialno: ZY00TEST01
+(bootloader) cid: 0x0032
+(bootloader) channelid: 0x51
+(bootloader) uid: 0000000000000000
+(bootloader) token: inactive
+(bootloader) securestate: flashing_locked
+(bootloader) factory-modes: disabled
+(bootloader) verity-state: enforcing (0)
+(bootloader) iswarrantyvoid: yes
+(bootloader) max-download-size: 805306368
+(bootloader) reason: UTAG bootmode configured as fastboot
+(bootloader) imei: 350000000000001
+(bootloader) imei2: 350000000000002
+(bootloader) meid: 
+(bootloader) date: 11-18-2022
+(bootloader) sku: XT2243-1
+(bootloader) carrier_sku: XT2243-1
+(bootloader) battid: SB00TEST00
+(bootloader) battery-voltage: 3933
+(bootloader) iccid: 
+(bootloader) cust_md5: 
+(bootloader) max-sparse-size: 268435456
+(bootloader) poweroffalarm: 0
+(bootloader) ro.carrier: retapac
+(bootloader) ro.build.fingerprint[0]: motorola/tundra_g/tundra:12/S3SJ32
+(bootloader) ro.build.fingerprint[1]: .1-15-7/41ef2-c649d:user/release-k
+(bootloader) ro.build.fingerprint[2]: eys
+(bootloader) ro.build.version.qcom[0]: LA.UM.9.14.r1-19600.01-LAHAINA.QS
+(bootloader) ro.build.version.qcom[1]: SI12.0
+(bootloader) version-baseband[0]: M8350_HI433_31.41.01.49R TUNDRA_ROWDSD
+(bootloader) version-baseband[1]: S_PVT_CUST
+(bootloader) kernel.version[0]: Linux version 5.4.180-moto-g60916e80b5ea
+(bootloader) kernel.version[1]:  (nobody@android-build) (Android (687736
+(bootloader) kernel.version[2]: 6 based on r383902b1) clang version 11.0
+(bootloader) kernel.version[3]: .2 (https://android.googlesource.com/too
+(bootloader) kernel.version[4]: lchain/llvm-project b397f81060ce6d701042
+(bootloader) kernel.version[5]: b782172ed13bee898b79), LLD 11.0.2 (https
+(bootloader) kernel.version[6]: ://android.googlesource.com/toolchain/ll
+(bootloader) kernel.version[7]: vm-project b397f81060ce6d701042b782172ed
+(bootloader) kernel.version[8]: 13bee898b79)) #1 SMP PREEMPT Thu Jun 30 
+(bootloader) kernel.version[9]: 02:23:11 CDT 2022
+(bootloader) git:xbl: MBM-3.0-tundra_g-413bb45fa-220630
+(bootloader) git:xbl_config: MBM-3.0-tundra_g-413bb45fa-220630
+(bootloader) git:abl: MBM-3.0-tundra_g-c94d5376d99-220630
+(bootloader) git:aop: MBM-3.0-tundra_g-e964d97b-220630
+(bootloader) git:tz: MBM-3.0-tundra_g-6ce4cfc94-220630
+(bootloader) git:hyp: MBM-3.0-tundra_g-6ce4cfc94-220630
+(bootloader) git:devcfg: MBM-3.0-tundra_g-6ce4cfc94-220630
+(bootloader) git:keymaster: MBM-3.0-tundra_g-a091166f-220630
+(bootloader) git:storsec: MBM-3.0-tundra_g-a091166f-220630
+(bootloader) git:uefisecapp: MBM-3.0-tundra_g-a091166f-220630
+(bootloader) git:prov: MBM-3.0-tundra_g-6ce4cfc94-220630
+(bootloader) git:qupfw: MBM-3.0-tundra_g-7e958fb-220630
+(bootloader) git:spss: MBM-3.0-tundra_g-d149ff8-220630
+(bootloader) git:cpucp: MBM-3.0-tundra_g-7e958fb-220630
+(bootloader) git:shrm: MBM-3.0-tundra_g-413bb45fa-220630
+(bootloader) frp-state: no protection (0)
+(bootloader) current-slot: a
+(bootloader) running-bl-slot: _a/_a
+(bootloader) running-boot-lun: 1
+(bootloader) slot-count: 2
+(bootloader) slot-successful:_a: yes
+(bootloader) slot-successful:_b: no
+(bootloader) slot-unbootable:_a: no
+(bootloader) slot-unbootable:_b: no
+(bootloader) slot-retry-count:_a: 6
+(bootloader) slot-retry-count:_b: 0
+(bootloader) logical-block-size: 0x1000
+(bootloader) erase-block-size: 0x1000
+(bootloader) is-userspace: no
+(bootloader) pcb-part-no: SB00TEST01
+(bootloader) snapshot-update-status: none
+(bootloader) primary-display: tianma_nt37701_c_1080x2400_655_dsc_cmd_v1
+(bootloader) secondary-display: none
+(bootloader) fdr-allowed: yes
+all: listed above
+Finished. Total time: 0.081s

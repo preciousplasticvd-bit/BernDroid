@@ -1,0 +1,2 @@
+# moto g84 lab (ZT00TEST02), Android 13, 2026-12-16 : adb shell settings get secure enabled_notification_listeners
+com.google.android.projection.gearhead/com.google.android.gearhead.notifications.SharedNotificationListenerManager$ListenerService:com.motorola.launcher3/com.android.launcher3.notification.NotificationListener:com.motorola.mobiledesktop/com.motorola.mobiledesktop.notification.NotificationMonitorService

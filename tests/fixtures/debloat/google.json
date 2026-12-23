@@ -1,0 +1,20 @@
+[
+ {
+  "id": "com.google.android.videos",
+  "label": "Play Films",
+  "description": "Google TV / Play Films.\nPas indispensable.",
+  "removal": "delete"
+ },
+ {
+  "id": "com.google.ar.core",
+  "label": "ARCore",
+  "description": "Réalité augmentée.",
+  "removal": "replace"
+ },
+ {
+  "id": "com.google.android.gms",
+  "label": "GMS",
+  "description": "Services Google.",
+  "removal": "unsafe"
+ }
+]

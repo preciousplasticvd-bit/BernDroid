@@ -1,0 +1,5 @@
+# SYNTHÉTIQUE (format de « magisk --sqlite », une ligne par app) : uid du faux pm list (d4/pm-list.txt).
+uid=10236|policy=2|until=0
+uid=10112|policy=1|until=0
+uid=1010236|policy=2|until=1767225600
+uid=10999|policy=0|until=0

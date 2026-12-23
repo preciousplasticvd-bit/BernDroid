@@ -1,0 +1,12 @@
+# Une fois par jour, à une heure tirée au hasard dans la matinée (fair use d'abuse.ch :
+# une seule requête, pas toutes les machines à la même minute). Persistent : rattrape un jour manqué.
+[Unit]
+Description=BernDroid : liste MalwareBazaar une fois par jour
+
+[Timer]
+OnCalendar=*-*-* 06:00:00
+RandomizedDelaySec=3h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

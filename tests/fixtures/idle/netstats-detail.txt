@@ -1,0 +1,426 @@
+# OnePlus IV2201 (owned), Android 12, 2026-12-17 : adb shell dumpsys netstats detail ; nom du Wi-Fi remplacé
+Configs:
+  netstats_combine_subtype_enabled=false 
+Active interfaces:
+  iface=wlan0 ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] 
+Active UID interfaces:
+  iface=wlan0 ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] 
+Top openSession callers (uid=count):
+  10101=596
+
+Stats Providers:
+  OffloadController Xt:
+    NetworkStats: elapsedRealtime=0
+  OffloadController Uid:
+    NetworkStats: elapsedRealtime=0
+  BpfCoordinator Xt:
+    NetworkStats: elapsedRealtime=0
+  BpfCoordinator Uid:
+    NetworkStats: elapsedRealtime=0
+  DCT-C-0 Xt:
+    NetworkStats: elapsedRealtime=0
+  DCT-C-0 Uid:
+    NetworkStats: elapsedRealtime=0
+  DCT-I-0 Xt:
+    NetworkStats: elapsedRealtime=0
+  DCT-I-0 Uid:
+    NetworkStats: elapsedRealtime=0
+  DCT-C-1 Xt:
+    NetworkStats: elapsedRealtime=0
+  DCT-C-1 Uid:
+    NetworkStats: elapsedRealtime=0
+  DCT-I-1 Xt:
+    NetworkStats: elapsedRealtime=0
+  DCT-I-1 Uid:
+    NetworkStats: elapsedRealtime=0
+  ImsPhoneCallTracker Xt:
+    NetworkStats: elapsedRealtime=0
+  ImsPhoneCallTracker Uid:
+    NetworkStats: elapsedRealtime=0
+  ImsPhoneCallTracker Xt:
+    NetworkStats: elapsedRealtime=0
+  ImsPhoneCallTracker Uid:
+    NetworkStats: elapsedRealtime=0
+Dev stats:
+  Pending bytes: 1724918
+  History since boot:
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=-1 set=ALL tag=0x0
+    NetworkStatsHistory: bucketDuration=3600
+      st=1797490800 rb=1877488 rp=2377 tb=759597 tp=1917 op=0
+      st=1797501600 rb=10160 rp=33 tb=8046 tp=38 op=0
+      st=1797505200 rb=578503 rp=815 tb=162329 tp=641 op=0
+      st=1797508800 rb=606380 rp=775 tb=149213 tp=589 op=0
+      st=1797512400 rb=115121 rp=169 tb=29915 tp=148 op=0
+      st=1797516000 rb=14119837 rp=11895 tb=1090281 tp=4128 op=0
+Xt stats:
+  Pending bytes: 1724918
+  History since boot:
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=-1 set=ALL tag=0x0
+    NetworkStatsHistory: bucketDuration=3600
+      st=1797490800 rb=1877488 rp=2377 tb=759597 tp=1917 op=0
+      st=1797501600 rb=10160 rp=33 tb=8046 tp=38 op=0
+      st=1797505200 rb=578503 rp=815 tb=162329 tp=641 op=0
+      st=1797508800 rb=606380 rp=775 tb=149213 tp=589 op=0
+      st=1797512400 rb=115121 rp=169 tb=29915 tp=148 op=0
+      st=1797516000 rb=14119837 rp=11895 tb=1090281 tp=4128 op=0
+UID stats:
+  Pending bytes: 1723338
+  History since boot:
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=0 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=0 rp=0 tb=628 tp=12 op=0
+      st=1797501600 rb=0 rp=0 tb=1390 tp=29 op=0
+      st=1797508800 rb=0 rp=0 tb=854 tp=20 op=0
+      st=1797516000 rb=0 rp=0 tb=2002 tp=35 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=1000 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=37301 rp=78 tb=12073 tp=86 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=1000 set=FOREGROUND tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=460 rp=7 tb=595 tp=10 op=0
+      st=1797501600 rb=12952 rp=37 tb=7677 tp=55 op=0
+      st=1797508800 rb=10833 rp=21 tb=3182 tp=34 op=0
+      st=1797516000 rb=8479 rp=21 tb=4655 tp=43 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=1051 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=40 rp=1 tb=64 tp=1 op=0
+      st=1797501600 rb=40 rp=1 tb=64 tp=1 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=1073 set=FOREGROUND tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=11879 rp=35 tb=4150 tp=37 op=0
+      st=1797501600 rb=8803 rp=40 tb=4606 tp=40 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10093 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=16170 rp=33 tb=5670 tp=37 op=0
+      st=1797501600 rb=4302 rp=12 tb=1484 tp=8 op=0
+      st=1797508800 rb=4063 rp=10 tb=1401 tp=6 op=0
+      st=1797516000 rb=0 rp=0 tb=851 tp=11 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10094 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797501600 rb=4834 rp=10 tb=5779 tp=12 op=0
+      st=1797508800 rb=4567 rp=9 tb=5460 tp=10 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10094 set=FOREGROUND tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=39677 rp=94 tb=10554 tp=90 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10101 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=520973 rp=491 tb=103044 tp=312 op=0
+      st=1797501600 rb=5563 rp=17 tb=2254 tp=17 op=0
+      st=1797508800 rb=27325 rp=42 tb=11792 tp=46 op=0
+      st=1797516000 rb=2992856 rp=2223 tb=174874 tp=1142 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10101 set=FOREGROUND tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=52 rp=1 tb=60 tp=1 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10102 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=12184 rp=16 tb=1784 tp=18 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10110 set=FOREGROUND tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=713171 rp=917 tb=442122 tp=692 op=0
+      st=1797501600 rb=19683 rp=106 tb=32685 tp=91 op=0
+      st=1797508800 rb=21760 rp=143 tb=33629 tp=114 op=0
+      st=1797516000 rb=10006492 rp=8207 tb=246051 tp=1306 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10111 set=FOREGROUND tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=134152 rp=186 tb=82957 tp=161 op=0
+      st=1797501600 rb=449297 rp=445 tb=68585 tp=291 op=0
+      st=1797508800 rb=422002 rp=414 tb=62453 tp=266 op=0
+      st=1797516000 rb=68853 rp=206 tb=71486 tp=220 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10122 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797508800 rb=159706 rp=149 tb=23274 tp=113 op=0
+      st=1797516000 rb=394485 rp=423 tb=81034 tp=406 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10126 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797501600 rb=2578 rp=8 tb=3549 tp=7 op=0
+      st=1797508800 rb=2435 rp=6 tb=3353 tp=5 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10127 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=36656 rp=75 tb=11868 tp=84 op=0
+      st=1797501600 rb=28285 rp=72 tb=11907 tp=47 op=0
+      st=1797508800 rb=19062 rp=51 tb=4939 tp=29 op=0
+      st=1797516000 rb=11996 rp=24 tb=7517 tp=24 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10130 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=27106 rp=47 tb=22872 tp=49 op=0
+      st=1797516000 rb=31874 rp=41 tb=14508 tp=37 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10133 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=30806 rp=59 tb=8166 tp=56 op=0
+      st=1797516000 rb=32264 rp=67 tb=10250 tp=65 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10134 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=28294 rp=39 tb=12771 tp=51 op=0
+      st=1797501600 rb=13838 rp=20 tb=6313 tp=23 op=0
+      st=1797508800 rb=13073 rp=17 tb=5964 tp=20 op=0
+      st=1797516000 rb=168305 rp=189 tb=59403 tp=145 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10139 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=5836 rp=11 tb=1931 tp=12 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10143 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797508800 rb=7864 rp=15 tb=6097 tp=19 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10167 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=9742 rp=22 tb=3856 tp=19 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10186 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797501600 rb=18100 rp=32 tb=8163 tp=33 op=0
+      st=1797508800 rb=17101 rp=29 tb=7711 tp=30 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10188 set=FOREGROUND tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=5462 rp=19 tb=6208 tp=15 op=0
+      st=1797501600 rb=2776 rp=9 tb=3669 tp=8 op=0
+      st=1797508800 rb=2621 rp=8 tb=3465 tp=6 op=0
+      st=1797516000 rb=353559 rp=648 tb=398992 tp=648 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10196 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=207043 rp=154 tb=5413 tp=85 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10197 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=6172 rp=16 tb=6935 tp=11 op=0
+      st=1797501600 rb=3172 rp=9 tb=3908 tp=7 op=0
+      st=1797508800 rb=2997 rp=8 tb=3692 tp=5 op=0
+      st=1797516000 rb=14051 rp=34 tb=16629 tp=27 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10214 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=14586 rp=30 tb=7479 tp=44 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10222 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797501600 rb=8002 rp=19 tb=8347 tp=19 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10222 set=FOREGROUND tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=18495 rp=27 tb=8189 tp=30 op=0
+UID tag stats:
+  Pending bytes: 633018
+  History since boot:
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=1000 set=DEFAULT tag=0xffffff41
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=76 rp=1 tb=76 tp=1 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=1000 set=DEFAULT tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=1550 rp=6 tb=434 tp=6 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=1000 set=FOREGROUND tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797501600 rb=668 rp=2 tb=151 tp=2 op=0
+      st=1797508800 rb=326 rp=1 tb=80 tp=1 op=0
+      st=1797516000 rb=471 rp=1 tb=74 tp=1 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=1051 set=DEFAULT tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=40 rp=1 tb=64 tp=1 op=0
+      st=1797501600 rb=40 rp=1 tb=64 tp=1 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=1073 set=FOREGROUND tag=0xffffff81
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=11101 rp=31 tb=3872 tp=33 op=0
+      st=1797501600 rb=8025 rp=36 tb=4328 tp=36 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=1073 set=FOREGROUND tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=778 rp=4 tb=278 tp=4 op=0
+      st=1797501600 rb=778 rp=4 tb=278 tp=4 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10093 set=DEFAULT tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=642 rp=2 tb=150 tp=2 op=0
+      st=1797501600 rb=166 rp=1 tb=39 tp=1 op=0
+      st=1797508800 rb=155 rp=0 tb=36 tp=0 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10094 set=DEFAULT tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797501600 rb=213 rp=1 tb=38 tp=1 op=0
+      st=1797508800 rb=201 rp=0 tb=35 tp=0 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10094 set=FOREGROUND tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=868 rp=4 tb=290 tp=4 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10101 set=DEFAULT tag=0xe54a17d1
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797516000 rb=2910883 rp=2015 tb=51599 tp=912 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10101 set=DEFAULT tag=0xeb5711c8
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797516000 rb=9290 rp=17 tb=11440 tp=24 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10101 set=DEFAULT tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=1755 rp=9 tb=659 tp=9 op=0
+      st=1797501600 rb=1539 rp=8 tb=553 tp=8 op=0
+      st=1797508800 rb=380 rp=2 tb=174 tp=2 op=0
+      st=1797516000 rb=1022 rp=6 tb=411 tp=6 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10101 set=DEFAULT tag=0x6900
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797516000 rb=9534 rp=49 tb=15870 tp=45 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10101 set=DEFAULT tag=0x4be64f9b
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=85787 rp=131 tb=72308 tp=121 op=0
+      st=1797508800 rb=17827 rp=24 tb=8699 tp=27 op=0
+      st=1797516000 rb=37471 rp=73 tb=74158 tp=84 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10101 set=FOREGROUND tag=0x4be64f9b
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=52 rp=1 tb=60 tp=1 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10102 set=DEFAULT tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=144 rp=1 tb=69 tp=1 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10102 set=DEFAULT tag=0x47e623f4
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=12040 rp=15 tb=1715 tp=17 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10110 set=FOREGROUND tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=904 rp=6 tb=403 tp=6 op=0
+      st=1797501600 rb=525 rp=4 tb=231 tp=4 op=0
+      st=1797508800 rb=413 rp=3 tb=198 tp=3 op=0
+      st=1797516000 rb=1305 rp=8 tb=607 tp=8 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10110 set=FOREGROUND tag=0x407
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=6931 rp=19 tb=1942 tp=18 op=0
+      st=1797501600 rb=4440 rp=57 tb=3860 tp=42 op=0
+      st=1797508800 rb=7441 rp=97 tb=6414 tp=68 op=0
+      st=1797516000 rb=2459 rp=33 tb=2123 tp=23 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10110 set=FOREGROUND tag=0x408
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=48800 rp=46 tb=15120 tp=41 op=0
+      st=1797501600 rb=8344 rp=22 tb=14645 tp=21 op=0
+      st=1797508800 rb=7882 rp=19 tb=13836 tp=18 op=0
+      st=1797516000 rb=80 rp=2 tb=256 tp=4 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10110 set=FOREGROUND tag=0x900
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797516000 rb=450 rp=6 tb=450 tp=6 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10110 set=FOREGROUND tag=0x4901
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797516000 rb=7344 rp=17 tb=2605 tp=17 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10110 set=FOREGROUND tag=0x10101
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=76 rp=1 tb=76 tp=1 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10110 set=FOREGROUND tag=0x4000407
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=21052 rp=125 tb=35609 tp=119 op=0
+      st=1797501600 rb=2704 rp=9 tb=3027 tp=8 op=0
+      st=1797508800 rb=2554 rp=7 tb=2860 tp=7 op=0
+      st=1797516000 rb=9554 rp=17 tb=5305 tp=12 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10110 set=FOREGROUND tag=0x4001203
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=185633 rp=217 tb=144862 tp=172 op=0
+      st=1797516000 rb=175220 rp=178 tb=92525 tp=126 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10110 set=FOREGROUND tag=0x4001803
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=405394 rp=362 tb=78381 tp=144 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10110 set=FOREGROUND tag=0x4001804
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797516000 rb=9849 rp=15 tb=5214 tp=15 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10110 set=FOREGROUND tag=0x4001807
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797516000 rb=11003 rp=16 tb=5335 tp=15 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10110 set=FOREGROUND tag=0x4003000
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=12240 rp=56 tb=91308 tp=87 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10110 set=FOREGROUND tag=0x4006001
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797516000 rb=9668553 rp=7639 tb=55028 tp=817 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10110 set=FOREGROUND tag=0x4007901
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797516000 rb=10078 rp=18 tb=12474 tp=20 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10110 set=FOREGROUND tag=0x5065fff
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=7304 rp=25 tb=15712 tp=23 op=0
+      st=1797501600 rb=3672 rp=17 tb=10923 tp=18 op=0
+      st=1797508800 rb=3469 rp=15 tb=10320 tp=16 op=0
+      st=1797516000 rb=17784 rp=61 tb=32728 tp=59 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10110 set=FOREGROUND tag=0xc002500
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=12081 rp=26 tb=7018 tp=30 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10110 set=FOREGROUND tag=0xc004100
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797516000 rb=8177 rp=19 tb=11780 tp=23 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10110 set=FOREGROUND tag=0xc004901
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797516000 rb=84635 rp=177 tb=19621 tp=161 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10110 set=FOREGROUND tag=0xc008100
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=12756 rp=34 tb=51691 tp=51 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10111 set=FOREGROUND tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=205 rp=1 tb=77 tp=1 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10111 set=FOREGROUND tag=0x4001803
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=95591 rp=82 tb=7779 tp=50 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10111 set=FOREGROUND tag=0x5065fff
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=4930 rp=15 tb=9705 tp=14 op=0
+      st=1797501600 rb=3463 rp=11 tb=6992 tp=10 op=0
+      st=1797508800 rb=3271 rp=9 tb=6606 tp=8 op=0
+      st=1797516000 rb=12904 rp=37 tb=22300 tp=32 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10126 set=DEFAULT tag=0x5065fff
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797501600 rb=2578 rp=8 tb=3549 tp=7 op=0
+      st=1797508800 rb=2435 rp=6 tb=3353 tp=5 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10127 set=DEFAULT tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=654 rp=3 tb=210 tp=3 op=0
+      st=1797501600 rb=337 rp=2 tb=108 tp=2 op=0
+      st=1797508800 rb=317 rp=1 tb=102 tp=1 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10127 set=DEFAULT tag=0x8001
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=6543 rp=11 tb=2571 tp=18 op=0
+      st=1797501600 rb=3299 rp=6 tb=955 tp=6 op=0
+      st=1797508800 rb=3116 rp=4 tb=901 tp=5 op=0
+      st=1797516000 rb=40 rp=1 tb=128 tp=2 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10127 set=DEFAULT tag=0x4003300
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797501600 rb=8108 rp=17 tb=6678 tp=16 op=0
+      st=1797516000 rb=11796 rp=19 tb=6877 tp=14 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10130 set=DEFAULT tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=93 rp=1 tb=77 tp=1 op=0
+      st=1797516000 rb=93 rp=1 tb=77 tp=1 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10130 set=DEFAULT tag=0x5065fff
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=11229 rp=24 tb=15935 tp=26 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10133 set=DEFAULT tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=351 rp=1 tb=75 tp=1 op=0
+      st=1797516000 rb=351 rp=1 tb=75 tp=1 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10134 set=DEFAULT tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=197 rp=1 tb=69 tp=1 op=0
+      st=1797501600 rb=102 rp=1 tb=36 tp=1 op=0
+      st=1797508800 rb=95 rp=0 tb=33 tp=0 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10139 set=DEFAULT tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=261 rp=1 tb=57 tp=1 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10143 set=DEFAULT tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797508800 rb=468 rp=1 tb=73 tp=1 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10167 set=DEFAULT tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=472 rp=1 tb=75 tp=1 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10186 set=DEFAULT tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797501600 rb=194 rp=2 tb=62 tp=2 op=0
+      st=1797508800 rb=182 rp=0 tb=58 tp=0 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10188 set=FOREGROUND tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797516000 rb=780 rp=4 tb=268 tp=4 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10188 set=FOREGROUND tag=0x4001803
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797516000 rb=76667 rp=68 tb=8254 tp=38 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10188 set=FOREGROUND tag=0x5065fff
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=5462 rp=19 tb=6208 tp=15 op=0
+      st=1797501600 rb=2776 rp=9 tb=3669 tp=8 op=0
+      st=1797508800 rb=2621 rp=8 tb=3465 tp=6 op=0
+      st=1797516000 rb=13345 rp=36 tb=16436 tp=31 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10196 set=DEFAULT tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=189 rp=1 tb=61 tp=1 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10197 set=DEFAULT tag=0x5065fff
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=6172 rp=16 tb=6935 tp=11 op=0
+      st=1797501600 rb=3172 rp=9 tb=3908 tp=7 op=0
+      st=1797508800 rb=2997 rp=8 tb=3692 tp=5 op=0
+      st=1797516000 rb=14051 rp=34 tb=16629 tp=27 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10214 set=DEFAULT tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=198 rp=1 tb=70 tp=1 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10214 set=DEFAULT tag=0x8003
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=6487 rp=12 tb=3177 tp=19 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10222 set=DEFAULT tag=0x4003300
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797501600 rb=8002 rp=19 tb=8347 tp=19 op=0
+  ident=[{type=1, subType=0, networkId="wifi-atelier", metered=false, defaultNetwork=true, oemManaged=0}] uid=10222 set=FOREGROUND tag=0x4003300
+    NetworkStatsHistory: bucketDuration=7200
+      st=1797487200 rb=18495 rp=27 tb=8189 tp=30 op=0

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Envoyer à Droidwatch{% endblock %}
+{% block body %}
+<h1>Envoyer un APK à Droidwatch</h1>
+<div class="card warnbox risk-destructif">
+<p class="warn">Le fichier entier sera envoyé à un service tiers (Droidwatch, droidwatch.app), hors de ce PC.
+Il y est gardé selon leurs conditions (7 jours d'après leur site). Le partage public des indicateurs reste désactivé.
+Le verdict ne sera jamais « confirmé » à lui seul.</p>
+<table class="kv">
+<tr><th>Fichier</th><td>{{ original }}</td></tr>
+<tr><th>SHA-256</th><td><code>{{ sha }}</code></td></tr>
+<tr><th>Taille</th><td>{{ size }} octets{% if st.max_upload_bytes and size > st.max_upload_bytes %} <span class="error">(trop gros pour Droidwatch)</span>{% endif %}</td></tr>
+<tr><th>Service</th><td>Droidwatch (édition {{ st.edition }})</td></tr>
+<tr><th>Envois restants aujourd'hui</th><td>{{ st.remaining }} sur {{ st.daily_limit }}</td></tr>
+<tr><th>Appareil</th><td>{% if report_serial %}{{ mask(report_serial) }} — {% endif %}<span class="kind {{ kind }}">{{ kind }}</span></td></tr>
+</table>
+</div>
+{% if not st.ready %}
+<p class="error">Droidwatch n'est pas prêt : {{ st.missing | join(", ") }}.</p>
+{% elif st.remaining <= 0 %}
+<p class="error">Limite du jour atteinte ({{ st.daily_limit }}). L'envoi sera refusé.</p>
+{% else %}
+<form method="post" action="/bernscan/droidwatch" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <input type="hidden" name="report" value="{{ report }}">
+  <input type="hidden" name="sha" value="{{ sha }}">
+  <input type="hidden" name="acknowledged" value="1">
+  {% if kind == "client" %}
+  <label><input type="checkbox" name="consent" value="1" required> J'ai le consentement écrit du client pour envoyer ce fichier à un service tiers</label>
+  <label>Référence du consentement <input name="consent_ref" required maxlength="200"></label>
+  {% endif %}
+  <button class="danger">Envoyer ce fichier à Droidwatch</button>
+  <a href="/bernscan/report/{{ report }}">Annuler</a>
+</form>
+{% endif %}
+{% endblock %}

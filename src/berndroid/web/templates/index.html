@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Appareils{% endblock %}
+{% block body %}
+<h1>Appareils branchés</h1>
+{% for w in warnings %}<p class="warn">{{ w }}</p>{% endfor %}
+{% if not rows %}<p>Aucun appareil détecté. Branche le téléphone en USB avec le débogage USB activé.</p>{% endif %}
+<table>
+<tr><th>Série</th><th>Appareil</th><th>Système</th><th>État</th><th>Enrôlement</th><th></th></tr>
+{% for r in rows %}
+<tr>
+  <td><code>{{ r.dev.serial }}</code></td>
+  <td>{{ r.dev.label() }}</td>
+  <td>{{ r.dev.system_label() }}</td>
+  <td>{{ r.dev.transport }} / {{ r.dev.state }}</td>
+  <td>{% if r.kind %}<span class="kind {{ r.kind }}">{{ r.kind }}</span>{% else %}<span class="muted">{{ r.why }}</span>{% endif %}</td>
+  <td>{% if r.kind and r.dev.transport == "adb" and r.dev.state == "device" %}<a href="/device/{{ r.dev.serial }}">Ouvrir</a>{% endif %}
+      {% if r.enrolled %}<a href="/unenroll/{{ r.dev.serial }}">Retirer</a>{% elif r.dev.state in ("device", "fastboot") %}<a href="/enroll/{{ r.dev.serial }}">Enrôler</a>{% endif %}</td>
+</tr>
+{% endfor %}
+</table>
+{% if screens %}
+<h2>Sessions écran ouvertes</h2>
+<ul>{% for s, v in screens.items() %}<li><code>{{ s }}</code> : {{ v.mode }} depuis {{ v.started }}</li>{% endfor %}</ul>
+{% endif %}
+<p class="muted">Enrôler un appareil le rend utilisable par BernDroid (même règles que « berndroid enroll » en terminal).</p>
+{% endblock %}

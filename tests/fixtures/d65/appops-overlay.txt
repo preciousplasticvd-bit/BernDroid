@@ -1,0 +1,3 @@
+# moto g84 lab (ZT00TEST02), Android 13, 2026-12-16 : adb shell cmd appops query-op SYSTEM_ALERT_WINDOW allow
+com.google.android.dialer
+com.google.android.googlequicksearchbox

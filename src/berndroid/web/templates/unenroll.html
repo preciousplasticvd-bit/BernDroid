@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Retirer {{ mask(serial) }}{% endblock %}
+{% block body %}
+<h1>Retirer du registre</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<p><code>{{ serial }}</code> : <span class="kind {{ e.kind.value }}">{{ e.kind.value }}</span>, propriétaire {{ e.owner }}{% if e.until %}, jusqu'au {{ e.until }}{% endif %}.</p>
+<p class="warn">Après le retrait, le moteur refuse toute opération sur cet appareil ; une session GOD / ULTRA liée à lui est terminée. Rien n'est modifié sur le téléphone.</p>
+<form method="post" action="/unenroll/{{ serial }}" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>Confirmation : tape les 4 derniers caractères de la série <input name="confirm" size="6" required autocomplete="off"></label>
+  <button class="danger">Retirer</button>
+</form>
+{% endblock %}

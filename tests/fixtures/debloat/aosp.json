@@ -1,0 +1,14 @@
+[
+ {
+  "id": "com.android.systemui",
+  "label": "SystemUI",
+  "description": "Interface.",
+  "removal": "unsafe"
+ },
+ {
+  "id": "com.android.settings",
+  "label": "Réglages",
+  "description": "Réglages.",
+  "removal": "delete"
+ }
+]

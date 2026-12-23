@@ -1,0 +1,6 @@
+# Synthétique (format logcat crash).
+--------- beginning of crash
+12-10 10:00:00.000  1234  1234 E AndroidRuntime: FATAL EXCEPTION: main
+12-10 10:00:00.000  1234  1234 E AndroidRuntime: Process: com.example.app, PID: 1234
+12-10 10:00:00.000  1234  1234 E AndroidRuntime: java.lang.NullPointerException
+12-10 11:00:00.000  2345  2345 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***

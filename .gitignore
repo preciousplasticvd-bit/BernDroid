@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+var/
+runs/
+firmware/
+*.img
+*.apk
+.~lock.*#
+*.egg-info/
+packaging/deb/out/

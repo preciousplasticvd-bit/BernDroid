@@ -1,0 +1,30 @@
+[
+ {
+  "id": "com.motorola.demo",
+  "label": "Démo",
+  "description": "Mode démo en magasin.",
+  "removal": "delete"
+ },
+ {
+  "id": "com.motorola.spaces",
+  "label": "Spaces",
+  "description": "Espaces Motorola.",
+  "removal": "caution",
+  "warning": "Le lanceur peut perdre une fonction."
+ },
+ {
+  "id": "com.motorola.setup",
+  "label": "Setup",
+  "description": "Assistant Motorola.",
+  "removal": "unsafe"
+ },
+ {
+  "id": "com.android.carrierconfig",
+  "label": "Carrier",
+  "description": "Config opérateur.",
+  "removal": "delete",
+  "required_by": [
+   "com.motorola.android.overlay.payjoy"
+  ]
+ }
+]

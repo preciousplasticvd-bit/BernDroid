@@ -1,0 +1,2 @@
+# synthétique : /proc/uptime
+52000.12 380000.55

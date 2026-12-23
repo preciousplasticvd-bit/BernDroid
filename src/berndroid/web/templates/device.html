@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ t.device.label() }}{% endblock %}
+{% block body %}
+<h1>{{ t.device.label() }}</h1>
+<table class="kv">
+<tr><th>Série</th><td><code>{{ serial }}</code></td></tr>
+<tr><th>Système</th><td>{{ t.device.system_label() }}</td></tr>
+<tr><th>Correctif de sécurité</th><td>{{ t.device.security_patch or "?" }}</td></tr>
+<tr><th>Démarrage vérifié</th><td>{{ t.device.verified_boot or "?" }}</td></tr>
+<tr><th>Enrôlement</th><td>{% if kind %}<span class="kind {{ kind }}">{{ kind }}</span>{% else %}non enrôlé : opérations refusées par le moteur{% endif %}
+  {% if kind %} <a href="/unenroll/{{ serial }}">Retirer du registre</a>{% endif %}</td></tr>
+<tr><th>Root</th><td>{{ root_label }}
+  <form method="post" action="/device/{{ serial }}/root" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button>Détecter <span class="risk lecture">lecture</span></button></form>
+  <span class="muted">({{ magisk }})</span></td></tr>
+{% if screen %}<tr><th>Écran</th><td>session {{ screen.mode }} ouverte</td></tr>{% endif %}
+</table>
+<h2>Diagnostic</h2>
+<form method="post" action="/device/{{ serial }}/diag" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label><input type="radio" name="kind" value="quick" checked> rapide</label>
+  <label><input type="radio" name="kind" value="full"> complet</label>
+  <label><input type="checkbox" name="advanced" value="1"> niveau ADVANCED (ajoute les plantages ; journaux pouvant contenir des données personnelles)</label>
+  <button class="primary">Lancer <span class="risk lecture">lecture</span></button>
+</form>
+<h2>Anti-virus (BernScan)</h2>
+<form method="post" action="/device/{{ serial }}/bernscan" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>Langue du rapport <select name="lang"><option value="fr">Français</option><option value="en">English</option></select></label>
+  <button class="primary">Collecter et analyser <span class="risk lecture">lecture</span></button>
+  <span class="muted">Collecte en lecture seule, puis analyse par BernScan (programme séparé). Rien n'est supprimé.</span>
+</form>
+{% if history %}
+<h2>Rapports enregistrés</h2>
+<ul>{% for n in history %}<li><a href="/device/{{ serial }}/report/{{ n }}">{{ n }}</a></li>{% endfor %}</ul>
+{% endif %}
+{% endblock %}

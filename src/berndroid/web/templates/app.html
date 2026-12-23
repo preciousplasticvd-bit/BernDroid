@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ pkg }}{% endblock %}
+{% block body %}
+<h1>{{ pkg }}</h1>
+<table class="kv">
+<tr><th>Taille (Mo)</th><td>APK {{ mb(size.apk) or "?" }} · données {{ mb(size.data) or "?" }} · cache {{ mb(size.cache) or "?" }} · <strong>total {{ mb(size.total) or "?" }}</strong><br><span class="muted">source : {{ size.source }}</span></td></tr>
+{% for k, v in info.items() if not k.endswith("permissions") %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}
+</table>
+{% if info.runtime_permissions %}
+<h2>Permissions à l'exécution</h2>
+<table>{% for p, g in info.runtime_permissions.items() %}<tr><td>{{ p }}</td><td>{{ "accordée" if g else "refusée" }}</td></tr>{% endfor %}</table>
+{% endif %}
+{% if info.install_permissions %}
+<h2>Permissions d'installation</h2>
+<table>{% for p, g in info.install_permissions.items() %}<tr><td>{{ p }}</td><td>{{ "accordée" if g else "refusée" }}</td></tr>{% endfor %}</table>
+{% endif %}
+<h2>Actions</h2>
+<ul class="acts">
+{% for action, op, label in [("clear_cache","adb.app_clear_cache","Vider le cache (données gardées)"),("uninstall","adb.uninstall","Désinstaller (données supprimées)"),("uninstall_keep","adb.uninstall_keep","Désinstaller en gardant les données"),("disable","adb.app_disable","Désactiver"),("enable","adb.app_enable","Réactiver"),("remove_user","adb.app_remove_for_user","Retirer pour l'utilisateur (app système)"),("restore_user","adb.app_restore_for_user","Rétablir pour l'utilisateur")] %}
+<li><a href="/device/{{ serial }}/confirm?action={{ action }}&amp;pkg={{ pkg|urlencode }}">{{ label }}</a> <span class="risk {{ risk(op) }}">{{ risk(op) }}</span></li>
+{% endfor %}
+</ul>
+{% endblock %}

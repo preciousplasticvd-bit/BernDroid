@@ -1,0 +1,63 @@
+#!/usr/bin/python3 -I
+"""Lanceur du menu : choisit le mot de passe web au premier lancement, démarre l'interface, ouvre le navigateur."""
+import getpass
+import re
+import shutil
+import socket
+import subprocess
+import sys
+
+BERNDROID = "/usr/bin/berndroid"
+PORTS = range(8420, 8430)
+
+
+def free_port() -> int | None:
+    """Premier port libre : un autre BernDroid (ou un autre programme) peut déjà occuper 8420."""
+    for port in PORTS:
+        with socket.socket() as s:
+            s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            try:
+                s.bind(("127.0.0.1", port))
+                return port
+            except OSError:
+                continue
+    return None
+
+
+def main() -> int:
+    from berndroid.web.auth import WebAuth
+    user = re.sub(r"[^A-Za-z0-9_-]", "-", getpass.getuser())
+    while not WebAuth().configured():
+        print(f"Premier lancement : choisis le mot de passe de l'interface web. Nom de connexion : {user}\n")
+        if subprocess.call([BERNDROID, "web", "setup", "--user", user]) != 0 and input("\nRéessayer ? [O/n] ").lower().startswith("n"):
+            return 2
+    port = free_port()
+    if port is None:
+        print(f"Aucun port libre entre {PORTS[0]} et {PORTS[-1]} : ferme les autres fenêtres BernDroid.")
+        return 1
+    if port != PORTS[0]:
+        print(f"Le port {PORTS[0]} est déjà pris (un autre BernDroid est sans doute ouvert) : j'utilise {port}.")
+    print("Démarrage de BernDroid. Garde cette fenêtre ouverte ; Ctrl+C pour arrêter.\n", flush=True)
+    proc = subprocess.Popen([BERNDROID, "web", "--port", str(port)], stdout=subprocess.PIPE, text=True)
+    try:
+        for line in proc.stdout:
+            print(line, end="", flush=True)
+            m = re.search(r"http://127\.0\.0\.1:\d+/\?t=\S+", line)
+            if m and shutil.which("xdg-open"):
+                # l'adresse est affichée juste avant l'écoute : laisser une seconde au serveur
+                subprocess.Popen(["sh", "-c", 'sleep 1; exec xdg-open "$1"', "sh", m.group(0)],
+                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return proc.wait()
+    except KeyboardInterrupt:
+        proc.wait()
+        return 0
+
+
+if __name__ == "__main__":
+    try:
+        code = main()
+    except (KeyboardInterrupt, EOFError):
+        code = 0
+    if code and sys.stdin.isatty():
+        input("\nBernDroid s'est arrêté sur une erreur (voir ci-dessus). Entrée pour fermer.")
+    sys.exit(code)

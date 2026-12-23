@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Applications{% endblock %}
+{% block body %}
+<h1>Applications ({{ apps|length }})</h1>
+<form method="get" class="card inline-form">
+  <select name="which">{% for w, l in [("user","utilisateur"),("system","système"),("all","toutes")] %}<option value="{{ w }}" {% if w == which %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  <select name="sort">{% for k, l in [("installed","installées, plus récentes d'abord"),("updated","mises à jour, plus récentes d'abord"),("name","par nom"),("size","plus grosses d'abord"),("source","par source (hors magasin d'abord)")] %}<option value="{{ k }}" {% if k == sort %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  <select name="source"><option value="">toutes les sources</option>{% for k, l in source_kinds.items() if source_counts[k] %}<option value="{{ k }}" {% if k == source %}selected{% endif %}>{{ l }} ({{ source_counts[k] }})</option>{% endfor %}</select>
+  <label>depuis le <input type="date" name="since" value="{{ since }}"></label>
+  <input name="q" value="{{ q }}" placeholder="filtrer par nom de paquet">
+  <button>Afficher</button>
+</form>
+{% if clock_warning %}<p class="warn">Attention : {{ clock_warning }}</p>{% endif %}
+<p class="muted">Astuce : demande au client depuis quand le téléphone fonctionne mal, puis choisis « depuis le » ce jour-là.
+{% if outside %} <span class="outside">Surlignées</span> : {{ outside }} app(s) installée(s) hors magasin connu (APK, adb ou autre source).{% endif %}</p>
+<form method="post" action="/device/{{ serial }}/upload" enctype="multipart/form-data" class="card inline-form">
+  <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="install">
+  Installer un APK : <input type="file" name="file" accept=".apk" required>
+  <button>Continuer <span class="risk {{ risk('adb.install') }}">{{ risk('adb.install') }}</span></button>
+</form>
+{% if god_missing %}<p class="card muted">Sélection multiple (cocher plusieurs apps et les retirer en une fois) : disponible en mode GOD sur cet appareil. Ici : {{ god_missing }}. <a href="/priv">Activer GOD</a>, puis recharge cette page.</p>{% endif %}
+{% if god %}<form method="post" action="/device/{{ serial }}/apps/remove-preview" id="god-remove">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<p class="card">Mode GOD : coche les apps à retirer pour l'utilisateur (<code>pm uninstall --user 0</code>), puis
+<button class="danger">Aperçu des apps cochées</button> <button type="button" id="check-none">Tout décocher</button>
+<span class="muted">Une app système reste sur la partition system et se rétablit depuis la page Bloatware ; une app utilisateur est désinstallée.</span></p>
+{% endif %}
+<div class="wide-center compact"><table>
+{% set base = "?which=" ~ which ~ "&since=" ~ since ~ "&source=" ~ source ~ "&q=" ~ (q|urlencode) %}
+<tr>{% if god %}<th></th>{% endif %}<th><a href="{{ base }}&amp;sort=name">Paquet</a></th><th>Version</th><th><a href="{{ base }}&amp;sort=source">Source</a></th><th><a href="{{ base }}&amp;sort=installed">Installée le</a></th><th><a href="{{ base }}&amp;sort=updated">Mise à<br>jour le</a></th><th><a href="{{ base }}&amp;sort=size">APK<br>Mo</a></th><th>Données<br>Mo</th><th>Cache<br>Mo</th><th><a href="{{ base }}&amp;sort=size">Total<br>Mo</a></th><th>État</th><th>Actions</th></tr>
+{% for a in apps %}
+<tr{% if a.outside_store %} class="outside"{% endif %}>
+  {% if god %}<td><input type="checkbox" name="pkg" value="{{ a.package }}" data-in="apps" data-removal="god"></td>{% endif %}
+  <td><a href="/device/{{ serial }}/app/{{ a.package }}">{{ a.package }}</a>{% if a.system %} <span class="muted">système</span>{% endif %}</td>
+  <td class="ver" title="{{ a.version_name or "" }}">{{ a.version_name or "" }}</td>
+  <td class="src" title="{{ a.source }}">{{ a.source }}</td>
+  <td class="day" title="{{ a.first_install or "" }}">{{ "d'usine" if a.factory else (a.first_install or "")[:10] }}</td>
+  <td class="day" title="{{ a.last_update or "" }}">{{ "d'usine" if a.factory else (a.last_update or "")[:10] }}</td>
+  <td class="num">{{ mb(a.get('apk_bytes')) }}</td><td class="num">{{ mb(a.get('data_bytes')) }}</td><td class="num">{{ mb(a.get('cache_bytes')) }}{% if a.get('cache_bytes') %} <a href="/device/{{ serial }}/confirm?action=clear_cache&amp;pkg={{ a.package|urlencode }}" title="Vider le cache de cette app">vider</a>{% endif %}</td><td class="num"><strong>{{ mb(a.get('total_bytes')) }}</strong></td>
+  <td title="{{ a.enabled_state or "" }}">{{ "–" if a.enabled_state == "par défaut" else (a.enabled_state or "") }}</td>
+  <td class="acts">
+    {% if a.system or a.preinstalled %}<a href="/device/{{ serial }}/confirm?action=remove_user&amp;pkg={{ a.package|urlencode }}" title="pm uninstall --user 0 : l'app reste sur la partition system, install-existing la rétablit">retirer <span class="risk {{ risk('adb.app_remove_for_user') }}">{{ risk('adb.app_remove_for_user') }}</span></a>
+    {% else %}<a href="/device/{{ serial }}/confirm?action=uninstall&amp;pkg={{ a.package|urlencode }}">désinstaller <span class="risk {{ risk('adb.uninstall') }}">{{ risk('adb.uninstall') }}</span></a>{% endif %}
+    <a href="/device/{{ serial }}/confirm?action=disable&amp;pkg={{ a.package|urlencode }}">désactiver</a>
+  </td>
+</tr>
+{% endfor %}
+<tr><th colspan="{{ 9 if god else 8 }}">Total ({{ size_count }} apps mesurées sur {{ apps|length }})</th><th class="num">{{ mb(size_total) }}</th><th colspan="2"></th></tr>
+</table></div>
+{% if god %}</form>{% endif %}
+<p><a href="/device/{{ serial }}/confirm?action=trim_caches&amp;free=1073741824000">Réduire les caches de TOUTES les apps</a> <span class="risk écriture">écriture</span> <span class="muted">(sans root : seul moyen de vider les caches internes avant Android 16)</span></p>
+<p class="muted">Tailles : {{ size_source }}. Une app absente du calcul n'a pas de taille ici ; sa fiche mesure l'APK.</p>
+{% endblock %}

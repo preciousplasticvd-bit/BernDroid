@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Bloatware : aperçu{% endblock %}
+{% block body %}
+<h1>Aperçu : {{ take|length }} app(s) à {{ "désactiver" if method == "disable" else "retirer" }}</h1>
+{% for w in warns %}<p class="warn">Attention : {{ w }}</p>{% endfor %}
+<table>
+<tr><th>Paquet</th><th>Liste</th><th>Niveau</th><th>Taille Mo</th></tr>
+{% for r in take %}<tr><td><code>{{ r.package }}</code></td><td>{{ r.list_label }}</td><td>{{ r.level }}</td><td class="num">{{ mb(r.total_bytes) }}</td></tr>{% endfor %}
+</table>
+{% if kept %}<h2>Gardées ({{ kept|length }})</h2>
+<ul>{% for r in kept %}<li><code>{{ r.package }}</code> : {{ r.reason }}</li>{% endfor %}</ul>{% endif %}
+{% if take %}
+<form method="post" action="/device/{{ serial }}/debloat/apply" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="method" value="{{ method }}"><input type="hidden" name="advanced" value="1">
+  {% for r in take %}<input type="hidden" name="pkg" value="{{ r.package }}">{% endfor %}
+  <p>{{ "Les apps seront désactivées." if method == "disable" else "Les apps seront retirées pour l'utilisateur (leurs données sont effacées) ; la page Bloatware les rétablit telles qu'à l'usine." }}</p>
+  <label>Confirmation : tape le nombre d'apps ({{ take|length }}) <input name="confirm" size="4" required autocomplete="off"></label>
+  <button class="danger">{{ "Désactiver" if method == "disable" else "Retirer" }}</button>
+</form>
+{% endif %}
+<p><a href="/device/{{ serial }}/debloat">Revenir à la sélection</a></p>
+{% endblock %}

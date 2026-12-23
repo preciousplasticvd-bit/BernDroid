@@ -1,0 +1,25 @@
+# SYNTHÉTIQUE (format AOSP DevicePolicyManagerService, Android 13) : un administrateur et un propriétaire de profil.
+Current Device Policy Manager state:
+  Immutable state:
+    mHasFeature=true
+  Device Owner: none
+  Profile Owner (User 10):
+    admin=ComponentInfo{com.example.mdm/com.example.mdm.AdminReceiver}
+    name=
+    package=com.example.mdm
+
+  Enabled Device Admins (User 0, provisioningState: 0):
+    org.example.spy/org.example.spy.AdminReceiver:
+      uid=10345
+      testOnlyAdmin=false
+      policies:
+        wipe-data
+        force-lock
+    com.google.android.gms/.mdm.receivers.MdmDeviceAdminReceiver:
+      uid=10146
+      testOnlyAdmin=false
+      policies:
+        wipe-data
+
+    mPasswordOwner=-1
+  Encryption Status: per-user

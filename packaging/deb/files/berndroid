@@ -1,0 +1,7 @@
+#!/usr/bin/python3 -I
+"""Commande berndroid (paquet Debian)."""
+import sys
+
+from berndroid.cli import main
+
+sys.exit(main())

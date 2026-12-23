@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Confirmation{% endblock %}
+{% block body %}
+<h1>Avant de continuer</h1>
+<div class="card warnbox risk-{{ risk }}">
+  <p><strong>{{ op.description or op.name }}</strong> — <span class="risk {{ risk }}">{{ risk }}</span> · niveau requis {{ op.level.name }}</p>
+  <p>Appareil <code>{{ serial }}</code>{% if kind %} ({{ kind }}){% endif %}</p>
+  {% for k, v in values.items() %}<p>{{ k }} : <code>{{ v }}</code></p>{% endfor %}
+  <p class="warn">Attention : {{ warning }}</p>
+  {% if zone %}<p class="error">Attention : {{ zone }}</p>{% endif %}
+</div>
+<form method="post" action="/device/{{ serial }}/action" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <input type="hidden" name="action" value="{{ action }}">
+  <input type="hidden" name="acknowledged" value="1">
+  {% for k, v in values.items() %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
+  {% if needs_opts %}
+  <fieldset><legend>Options scrcpy (bornées)</legend>
+  {% for k, spec in ints.items() %}<label>{{ k }} ({{ spec[1] }} à {{ spec[2] }}) <input name="{{ k }}" inputmode="numeric" size="6" value="{{ defaults.get(k, '') }}"></label>{% endfor %}
+  {% if action == "control" %}{% for k in bools %}<label><input type="checkbox" name="{{ k }}" value="1"> {{ k }}</label>{% endfor %}{% endif %}
+  </fieldset>
+  {% endif %}
+  {% if op.level.name != "NORMAL" and op.level.name not in ("GOD", "ULTRA") %}
+  <label><input type="checkbox" name="advanced" value="1" required> niveau ADVANCED (je sais ce que fait cette opération)</label>
+  {% endif %}
+  {% if op.level.name in ("GOD", "ULTRA") %}<p class="muted">Exige une session {{ op.level.name }} active sur cet appareil (page GOD / ULTRA).</p><input type="hidden" name="advanced" value="1">{% endif %}
+  {% if expected %}
+  <label>Tape exactement <code>{{ expected }}</code> pour confirmer : <input name="confirm" required autocomplete="off"></label>
+  {% endif %}
+  <button class="danger">Confirmer</button> <a href="/device/{{ serial }}">Annuler</a>
+</form>
+{% endblock %}

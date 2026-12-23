@@ -1,0 +1,2 @@
+# moto g84 lab (ZT00TEST02), Android 13, 2026-12-16 : adb shell cmd appops query-op REQUEST_INSTALL_PACKAGES allow
+No operations.

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block body %}
+<h1>{{ title }}</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if message %}<p class="ok">{{ message }}</p>{% endif %}
+{% if output is not none %}<pre class="output">{{ output }}</pre>{% endif %}
+{% if serial %}<p><a href="/device/{{ serial }}">Retour à la fiche</a></p>{% else %}<p><a href="/">Retour</a></p>{% endif %}
+{% endblock %}

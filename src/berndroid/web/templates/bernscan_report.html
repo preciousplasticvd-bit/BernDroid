@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% set en = rep.lang == "en" %}
+{% set L = {"confirmed": "Confirmed" if en else "Confirmé", "high_confidence": "High confidence" if en else "Forte présomption",
+            "suspicious": "Suspicious" if en else "Suspect", "pua": "PUA", "unknown": "Unknown" if en else "Inconnu"} %}
+{% block title %}BernScan {{ name }}{% endblock %}
+{% block body %}
+<div class="noprint actions">
+  <button id="print" class="primary">{{ "Print / save as PDF" if en else "Imprimer / enregistrer en PDF" }}</button>
+  <a href="/bernscan/file/{{ name }}">JSON</a> · <a href="/bernscan/file/{{ html_name }}">HTML</a> ·
+  <a href="/bernscan">{{ "New analysis" if en else "Nouvelle analyse" }}</a>
+</div>
+<article class="report">
+<h1>BernScan — {{ rep.input.device.manufacturer if rep.input.device is mapping else "" }} {{ rep.input.device.model if rep.input.device is mapping else rep.input.device }}</h1>
+<p class="muted">{{ "Serial" if en else "Série" }} {{ rep.input.serial_masked or "—" }} · {{ rep.input.system or "" }} ·
+{{ "collected" if en else "collecte" }} {{ rep.input.collected or "—" }} · {{ "report" if en else "rapport" }} {{ rep.generated }} · BernScan {{ rep.bernscan_version }}</p>
+<p class="card"><b>{{ rep.summary.verdict }}</b></p>
+<table class="kv">
+{% for k in ["confirmed", "high_confidence", "suspicious", "pua"] %}<tr><th>{{ L[k] }}</th><td>{{ rep.summary[k] }}</td></tr>{% endfor %}
+<tr><th>{{ "Apps" }}</th><td>{{ rep.summary.apps_total }}</td></tr>
+</table>
+<h2>{{ "Databases" if en else "Bases" }}</h2>
+<table><tr><th>Source</th><th>{{ "Revision" if en else "Révision" }}</th><th>{{ "Updated" if en else "Mise à jour" }}</th><th>{{ "Age (days)" if en else "Âge (jours)" }}</th><th>{{ "Status" if en else "État" }}</th></tr>
+{% for s in rep.intelligence %}<tr><td>{{ s.source }}</td><td>{{ s.revision or "—" }}</td><td>{{ s.updated or "—" }}</td>
+<td>{{ s.age_days if s.age_days is not none else "—" }}</td><td class="{{ 'error' if s.status in ('stale', 'missing') and s.used else '' }}">{{ s.status }}{% if s.used %} ✓{% endif %}</td></tr>{% endfor %}
+</table>
+<h2>{{ "Coverage" if en else "Couverture" }}</h2>
+<table>{% for k, v in rep.coverage.methods.items() %}<tr><th>{{ k }}</th><td class="{{ 'error' if v == 'failed' else ('muted' if v == 'not_performed' else 'ok') }}">{{ v }}</td></tr>{% endfor %}</table>
+{% if not rep.files %}
+<div class="card noprint"><h2>Droidwatch</h2>
+<p class="muted">{{ "No APK file in this analysis. To use Droidwatch, start a new analysis on the BernScan page and drop the APK files with the collection." if en else
+"Aucun fichier APK dans cette analyse. Pour utiliser Droidwatch, refais une analyse depuis la page BernScan en déposant les APK avec la collecte." }}
+<a href="/bernscan">BernScan</a></p></div>
+{% endif %}
+{% if rep.files %}
+<h2>{{ "APK files" if en else "Fichiers APK" }}</h2>
+{% set why = {"edition": "édition « lab » non réglée", "enabled": "Droidwatch non activé", "api_url": "adresse de l'API non réglée",
+              "key": "clé API absente", "bernscan": "BernScan non installé", "bernscan-status": "état illisible", "settings": "réglages illisibles"} %}
+<table><tr><th>{{ "File" if en else "Fichier" }}</th><th>{{ "Package" if en else "Paquet" }}</th><th>SHA-256</th><th class="noprint">Droidwatch</th></tr>
+{% for f in rep.files %}<tr><td>{{ f.name }}</td><td>{{ f.package or "—" }}</td><td><code>{{ f.sha256 }}</code></td>
+<td class="noprint"><a href="/bernscan/apk?report={{ name|urlencode }}&amp;sha={{ f.sha256 }}">{{ "Download APK" if en else "Télécharger cet APK" }}</a>
+ · <a href="https://droidwatch.app/" rel="noopener noreferrer" target="_blank">droidwatch.app</a><br>
+{% if dw and dw.preview %}<button type="button" disabled title="{{ 'Automatic analysis for subscribers' if en else 'Analyse automatique réservée aux abonnés' }}">{{ "Send to Droidwatch" if en else "Envoyer à Droidwatch" }}</button>
+<span class="muted">{{ "Automatic analysis for subscribers" if en else "Analyse automatique réservée aux abonnés" }}</span>
+{% elif dw and dw.ready %}<a href="/bernscan/droidwatch?report={{ name|urlencode }}&amp;sha={{ f.sha256 }}">{{ "Send to Droidwatch…" if en else "Envoyer à Droidwatch…" }}</a>
+{% elif dw %}<span class="muted">{{ "Unavailable" if en else "Indisponible" }} : {% for m in dw.missing %}{{ why.get(m, m) }}{% if not loop.last %}, {% endif %}{% endfor %}{% if dw.key_error %} ({{ dw.key_error }}){% endif %}</span>
+{% else %}<span class="muted">—</span>{% endif %}</td></tr>{% endfor %}
+</table>
+{% if dw %}
+<form method="post" action="/bernscan/droidwatch-import" enctype="multipart/form-data" class="card noprint">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <input type="hidden" name="report" value="{{ name }}">
+  <p>{{ "Manual mode: upload the APK yourself on droidwatch.app, download its report, then drop it here." if en else
+        "Mode manuel : envoie toi-même l'APK sur droidwatch.app, télécharge son rapport, puis dépose-le ici." }}</p>
+  <label>{{ "Droidwatch report (.html or .json, 5 MB max)" if en else "Rapport Droidwatch (.html ou .json, 5 Mo max)" }}
+    <input type="file" name="dwreport" accept=".html,.htm,.json" required></label>
+  <button>{{ "Import into the report" if en else "Ajouter au rapport" }}</button>
+</form>
+{% endif %}
+{% endif %}
+<h2>{{ "Findings" if en else "Constats" }} ({{ rep.summary.findings_total }})</h2>
+{% if not plugged and report_serial %}<p class="muted noprint">{{ "Device not plugged in or not enrolled: action links hidden." if en else "Appareil non branché ou non enrôlé : liens d'action masqués." }}</p>{% endif %}
+<table>
+<tr><th>{{ "Class" if en else "Classement" }}</th><th>{{ "Target" if en else "Cible" }}</th><th>{{ "Rule" if en else "Règle" }}</th><th>{{ "Evidence" if en else "Indices" }}</th><th>{{ "Recommendation" if en else "Recommandation" }}</th></tr>
+{% for f in findings %}
+<tr><td>{{ L.get(f.classification, f.classification) }}</td><td><code>{{ f.target }}</code>{% if f.test or f.synthetic %} <span class="muted">(test)</span>{% endif %}</td>
+<td>{{ f.detection_type }} · <code>{{ f.rule_id }}</code>{% if f.title %}<br>{{ f.title }}{% endif %}
+{% if f.mtc or f.attack %}<br><span class="muted">{{ (f.mtc or []) | join(", ") }}{% if f.attack %} · ATT&amp;CK {{ f.attack | join(", ") }}{% endif %}</span>{% endif %}</td>
+<td>{{ f.evidence | join(", ") }}<br><span class="muted">{{ f.confidence }}</span></td>
+<td>{{ f.recommendation }}{% if links.get(f.finding_id) %}<br><a class="noprint" href="{{ links[f.finding_id] }}">{{ "Open BernDroid confirmation" if en else "Page de confirmation BernDroid" }} ({{ f.berndroid_action }})</a>{% elif f.berndroid_action %}<br><span class="muted">{{ f.berndroid_action }}</span>{% endif %}</td></tr>
+{% endfor %}
+</table>
+<h2>{{ "Limits" if en else "Limites" }}</h2>
+<ul>{% for l in rep.limits %}<li>{{ l }}</li>{% endfor %}</ul>
+</article>
+{% endblock %}

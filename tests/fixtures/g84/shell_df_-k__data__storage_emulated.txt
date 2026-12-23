@@ -1,0 +1,4 @@
+# Sortie réelle (moto g84 5G, Android 16, 2026-12-10).
+Filesystem       1K-blocks    Used Available Use% Mounted on
+/dev/block/dm-40 240762860 9207476 231424312   4% /storage/emulated/0/Android/obb
+/dev/fuse        240762860 9207476 231424312   4% /storage/emulated

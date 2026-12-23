@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Apps cochées : aperçu{% endblock %}
+{% block body %}
+<h1>Aperçu : {{ take|length }} app(s) à retirer pour l'utilisateur</h1>
+<p class="warn">Attention : {{ warning }}</p>
+{% if take %}
+<table>
+<tr><th>Paquet</th><th>Type</th><th>État</th><th>Taille Mo</th><th>Après retrait</th></tr>
+{% for r in take %}<tr><td><code>{{ r.package }}</code></td><td>{{ "système" if r.system else "utilisateur" }}</td><td>{{ r.state }}</td><td class="num">{{ mb(r.total_bytes) }}</td><td>{{ "rétablissable (page Bloatware)" if r.system else "désinstallée, non récupérable" }}</td></tr>{% endfor %}
+</table>
+{% endif %}
+{% if kept %}<h2>Gardées ({{ kept|length }})</h2>
+<ul>{% for r in kept %}<li><code>{{ r.package }}</code> : {{ r.reason }}</li>{% endfor %}</ul>{% endif %}
+{% if take %}
+<form method="post" action="/device/{{ serial }}/apps/remove-apply" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  {% for r in take %}<input type="hidden" name="pkg" value="{{ r.package }}">{% endfor %}
+  <p>Commande envoyée pour chaque app : <code>pm uninstall --user 0 PAQUET</code> (session GOD exigée). Arrêt au premier échec.</p>
+  <label>Confirmation : tape le nombre d'apps ({{ take|length }}) <input name="confirm" size="4" required autocomplete="off"></label>
+  <button class="danger">Retirer</button>
+</form>
+{% endif %}
+<p><a href="/device/{{ serial }}/apps?which=all">Revenir à la liste des apps</a></p>
+{% endblock %}

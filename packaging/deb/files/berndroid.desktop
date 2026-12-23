@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=BernDroid
+GenericName=Android device manager
+GenericName[fr]=Gestion d'appareils Android
+Comment=Diagnose, clean up and repair Android devices over USB
+Comment[fr]=Diagnostiquer, nettoyer et réparer des appareils Android en USB
+Exec=/usr/lib/berndroid/berndroid-launcher
+Icon=phone
+Terminal=true
+Categories=System;
+Keywords=android;adb;fastboot;debloat;

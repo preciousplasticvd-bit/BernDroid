@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Console ADB{% endblock %}
+{% block body %}
+<h1>Console ADB</h1>
+<h2>Opérations déclarées (lecture seule)</h2>
+<form method="post" action="/device/{{ serial }}/console" class="card inline-form">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <select name="op">{% for n in declared %}<option value="{{ n }}">{{ n }} — {{ describe[n] }}</option>{% endfor %}</select>
+  <button>Lancer <span class="risk lecture">lecture</span></button>
+</form>
+<h2>Shell libre</h2>
+<p class="warn">{{ warning }} Niveau ADVANCED, appareils lab ou owned seulement, confirmation par le premier mot de la commande.</p>
+<form method="get" action="/device/{{ serial }}/confirm" class="card inline-form">
+  <input type="hidden" name="action" value="shell">
+  <input name="cmd" size="60" placeholder="ex. dumpsys battery" required>
+  <button>Continuer <span class="risk destructif">destructif</span></button>
+</form>
+{% endblock %}

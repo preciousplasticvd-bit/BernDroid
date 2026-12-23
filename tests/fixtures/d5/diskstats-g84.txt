@@ -1,0 +1,22 @@
+# Extrait réel (2026-12-16) : dumpsys diskstats d'un moto g84 (LineageOS), lecture seule.
+# Seules 6 apps système sont gardées (aucune app personnelle) ; les en-têtes sont réels.
+Latency: 2ms [512B Data Write]
+Recent Disk Write Speed (kB/s) = 27760
+Data-Free: 231403152K / 240762860K total = 96% free
+Cache-Free: 231403152K / 240762860K total = 96% free
+System-Free: 77068K / 1086220K total = 7% free
+Metadata-Free: 7868K / 10220K total = 76% free
+File-based Encryption: true
+App Size: 4448727040
+App Data Size: 2757721281
+App Cache Size: 1523083264
+Photos Size: 15417344
+Videos Size: 0
+Audio Size: 131072
+Downloads Size: 0
+System Size: 256000000000
+Other Size: 672694272
+Package Names: ["com.google.android.googlequicksearchbox","com.android.settings","com.android.providers.telephony","com.android.phone","com.android.ons","com.android.mms.service"]
+App Sizes: [342664192,6794752,8224256,8228352,8224256,8224256]
+App Data Sizes: [31461376,15099904,1537024,108544,40448,32768]
+Cache Sizes: [27131904,406016,14336,21504,14336,14336]

@@ -1,0 +1,13 @@
+# BernDroid : mise à jour de la liste MalwareBazaar (APK malveillants récents).
+# Service utilisateur, lancé par berndroid-mb-sync.timer. Aucune donnée du téléphone n'est envoyée.
+[Unit]
+Description=BernDroid : liste MalwareBazaar (APK malveillants)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/IA/BernDroid/.venv/bin/berndroid av-known sync-mb
+Nice=10
+IOSchedulingClass=idle
+NoNewPrivileges=true

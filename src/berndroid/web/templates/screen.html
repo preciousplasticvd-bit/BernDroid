@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Écran{% endblock %}
+{% block body %}
+<h1>Écran</h1>
+<p>scrcpy : {% if version %}{{ version|join(".") }}{% else %}<span class="error">introuvable (voir « berndroid tools »)</span>{% endif %}. La fenêtre scrcpy s'ouvre sur le bureau du PC, pas dans le navigateur.</p>
+{% if session %}
+<form method="post" action="/device/{{ serial }}/screen/stop" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  Session {{ session.mode }} ouverte depuis {{ session.started }}{% if session.record %} → {{ session.record }}{% endif %}
+  <button class="primary">Arrêter</button>
+</form>
+{% else %}
+<ul class="acts">
+<li><a href="/device/{{ serial }}/confirm?action=mirror">Miroir (sans contrôle)</a> <span class="risk {{ risk('scrcpy.mirror') }}">{{ risk('scrcpy.mirror') }}</span></li>
+<li><a href="/device/{{ serial }}/confirm?action=control">Miroir avec contrôle</a> <span class="risk {{ risk('scrcpy.control') }}">{{ risk('scrcpy.control') }}</span></li>
+<li><a href="/device/{{ serial }}/confirm?action=record">Enregistrer l'écran</a> <span class="risk {{ risk('scrcpy.record') }}">{{ risk('scrcpy.record') }}</span></li>
+</ul>
+{% endif %}
+<form method="post" action="/device/{{ serial }}/screenshot" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf }}"><button>Capture d'écran <span class="risk lecture">lecture</span></button>
+</form>
+<div class="shots">{% for s in shots %}<figure><img src="/device/{{ serial }}/screenshot/{{ s }}" alt="capture {{ s }}"><figcaption>{{ s }}</figcaption></figure>{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "berndroid"
+version = "0.5.0"
+description = "BernDroid : gestion, diagnostic et recherche pour appareils Android (Linux)"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+keywords = ["android", "adb", "fastboot", "diagnostic", "debloat", "repair"]
+requires-python = ">=3.11"
+dependencies = ["argon2-cffi>=21.3"]
+
+[project.optional-dependencies]
+web = ["fastapi>=0.115", "uvicorn>=0.30", "jinja2>=3.1", "python-multipart>=0.0.9"]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+berndroid = "berndroid.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"berndroid.web" = ["templates/*.html", "static/*"]
+"berndroid" = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,18 @@
+BernDroid : premiers pas
+========================
+
+1. Menu des applications > BernDroid (ou, dans un terminal : berndroid web setup --user NOM, puis berndroid web).
+   Au premier lancement, choisis le mot de passe de l'interface ; le navigateur s'ouvre ensuite.
+   Nom de connexion : ton nom d'utilisateur Linux (affiché au premier lancement).
+2. Sur le téléphone : activer le débogage USB, brancher le câble, accepter l'empreinte de l'ordinateur.
+   Vérifier avec : berndroid devices
+   Si l'accès USB est refusé : sudo adduser "$USER" plugdev, puis se reconnecter.
+
+En option :
+- scrcpy (écran du téléphone) : absent de Debian 13. Binaire officiel de
+  https://github.com/Genymobile/scrcpy à décompresser dans le dossier personnel.
+- BernScan (rapport anti-virus) : programme séparé, non inclus. Sans lui, le reste fonctionne.
+- Listes de bloatware : non incluses (licences tierces), à télécharger avec : berndroid debloat-update
+
+Données de l'utilisateur : ~/.local/state/berndroid et ~/.config/berndroid.
+Ni la désinstallation ni la purge du paquet n'y touchent.

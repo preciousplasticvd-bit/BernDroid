@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}BernScan{% endblock %}
+{% block body %}
+<h1>BernScan — anti-virus manuel</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if not installed %}
+<div class="card warnbox">
+<p class="warn">BernScan non installé.</p>
+<p>BernDroid fonctionne sans lui ; pour activer l'analyse :</p>
+<pre>{{ hint }}</pre>
+</div>
+{% else %}
+<div class="card" id="droidwatch">
+<h2>Droidwatch</h2>
+{% set why = {"edition": "édition pro ou lab", "enabled": "Droidwatch activé dans les réglages", "api_url": "adresse de l'API",
+              "key": "clé API (plan Pro)", "bernscan": "BernScan", "bernscan-status": "état de BernScan", "settings": "réglages lisibles"} %}
+<p>Édition BernScan : <strong>{{ dw.edition or "?" }}</strong>.
+Mode manuel : <strong>disponible</strong>.
+Envoi automatique :
+{% if dw.ready %}<strong>actif</strong> ({{ dw.remaining }} envoi(s) restant(s) aujourd'hui sur {{ dw.daily_limit }}).
+{% elif dw.preview %}<button type="button" disabled>Envoyer à Droidwatch</button> <span class="muted">réservé aux abonnés</span>.
+{% else %}<span class="muted">pas prêt, il manque : {% for m in dw.missing %}{{ why.get(m, m) }}{% if not loop.last %}, {% endif %}{% endfor %}{% if dw.key_error %} ({{ dw.key_error }}){% endif %}</span>.{% endif %}</p>
+<ol>
+<li>Dépose ci-dessous la collecte et l'APK, puis « Analyser » : la page du rapport donne « Télécharger cet APK ».</li>
+<li>Envoie cet APK sur <a href="https://droidwatch.app/" rel="noopener noreferrer" target="_blank">droidwatch.app</a> et télécharge leur rapport.</li>
+<li>Dépose ce rapport sur la page du rapport BernScan, ou ici avec la collecte et l'APK : le verdict est ajouté au rapport.</li>
+</ol>
+</div>
+<form method="post" action="/bernscan" enctype="multipart/form-data" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>Collecte BernDroid (<code>berndroid scan SÉRIE --json</code>, fichier .json, 20 Mo max)
+    <input type="file" name="collect" accept=".json,application/json" required></label>
+  <label>APK (facultatif, copiés par <code>apk-pull</code> ou <code>scan --certs</code> ; 20 au plus)
+    <input type="file" name="apks" accept=".apk" multiple></label>
+  <label>Rapport Droidwatch (facultatif, .html ou .json téléchargé sur droidwatch.app, 5 Mo max ; à déposer avec son APK)
+    <input type="file" name="dwreport" accept=".html,.htm,.json"></label>
+  <label>Résultat apk-pull en JSON (facultatif : lien fichier ↔ paquet)
+    <input type="file" name="apk_map" accept=".json,application/json"></label>
+  <label>Langue du rapport
+    <select name="lang"><option value="fr">Français</option><option value="en">English</option></select></label>
+  <label>Appareil concerné (facultatif : liens vers les actions de BernDroid)
+    <select name="serial"><option value="">aucun</option>
+    {% for d in devices %}<option value="{{ d.serial }}">{{ d.label() }} — {{ mask(d.serial) }}</option>{% endfor %}
+    </select></label>
+  <button class="primary">Analyser <span class="risk lecture">lecture</span></button>
+  <p class="muted">Les fichiers restent sur ce PC. BernScan les lit sans les exécuter, ni les modifier, ni les envoyer.
+  Aucun service tiers n'est consulté depuis cette page.</p>
+</form>
+{% endif %}
+{% if history %}
+<h2>Rapports BernScan</h2>
+<ul>{% for n in history %}<li><a href="/bernscan/report/{{ n }}">{{ n }}</a></li>{% endfor %}</ul>
+{% endif %}
+{% endblock %}
